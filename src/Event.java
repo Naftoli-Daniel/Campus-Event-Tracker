@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-/
+/**
  * Represents a campus event with a fixed seat capacity and organizer.
  */
 public class Event {
@@ -13,15 +13,15 @@ public class Event {
     private Organizer organizer;
     private boolean cancelled;
 
-    /
+    /**
      * Creates a new campus event with validated details.
      */
     public Event(String eventId, String title, String description, String dateTime,
                  String location, int capacity, Organizer organizer) {
-        if (eventId == null  eventId.isBlank()) {
+        if (eventId == null || eventId.isBlank()) {
             throw new IllegalArgumentException("Event ID cannot be empty.");
         }
-        if (title == null  title.isBlank()) {
+        if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Event title cannot be empty.");
         }
         if (capacity <= 0) {
@@ -34,8 +34,8 @@ public class Event {
         this.eventId = eventId.trim();
         this.title = title.trim();
         this.description = (description == null) ? "" : description.trim();
-        this.dateTime = (dateTime == null  dateTime.isBlank()) ? "TBA" : dateTime.trim();
-        this.location = (location == null  location.isBlank()) ? "TBA" : location.trim();
+        this.dateTime = (dateTime == null || dateTime.isBlank()) ? "TBA" : dateTime.trim();
+        this.location = (location == null || location.isBlank()) ? "TBA" : location.trim();
         this.capacity = capacity;
         this.organizer = organizer;
         this.cancelled = false;
@@ -73,7 +73,7 @@ public class Event {
         return cancelled;
     }
 
-    /
+    /**
      * Updates mutable event details if the event is still active.
      */
     public void updateDetails(String newTitle, String newDateTime, String newLocation, int newCapacity) {
@@ -94,7 +94,7 @@ public class Event {
         }
     }
 
-    /
+    /**
      * Marks this event as cancelled.
      */
     public void cancel() {

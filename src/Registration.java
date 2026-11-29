@@ -2,7 +2,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
-/
+/**
  * Links a student to a campus event and tracks their registration status.
  */
 public class Registration {
@@ -20,14 +20,14 @@ public class Registration {
     private Status status;
     private final LocalDateTime timestamp;
 
-    /
+    /**
      * Creates a registration record for a student and event.
      */
     public Registration(String registrationId, Student student, Event event, Status status) {
-        if (registrationId == null  registrationId.isBlank()) {
+        if (registrationId == null || registrationId.isBlank()) {
             throw new IllegalArgumentException("Registration ID cannot be empty.");
         }
-        if (student == null  event == null || status == null) {
+        if (student == null || event == null || status == null) {
             throw new IllegalArgumentException("Student, event, and status cannot be null.");
         }
 
@@ -58,7 +58,7 @@ public class Registration {
         return timestamp;
     }
 
-    /
+    /**
      * Promotes a waitlisted registration to confirmed when a seat opens up.
      */
     public void promoteToConfirmed() {
@@ -67,7 +67,7 @@ public class Registration {
         }
     }
 
-    /
+    /**
      * Marks this registration as cancelled.
      */
     public void cancel() {
@@ -101,4 +101,4 @@ public class Registration {
                 status,
                 timestamp.format(FORMATTER));
     }
-  }
+}

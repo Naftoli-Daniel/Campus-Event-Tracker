@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-/
+/**
  * Enforces seat capacity, prevents duplicate registrations, and handles FIFO waitlist promotion.
  */
 public class WaitlistManager {
@@ -42,7 +42,7 @@ public class WaitlistManager {
         return confirmedRegistrations.size() >= event.getCapacity();
     }
 
-    /
+    /**
      * Checks whether a student already has an active confirmed or waitlisted registration.
      */
     public boolean isStudentRegistered(String studentId) {
@@ -59,7 +59,7 @@ public class WaitlistManager {
         return false;
     }
 
-    /
+    /**
      * Registers a student as CONFIRMED if seats are available, or WAITLISTED if full.
      */
     public Registration registerStudent(Student student, String registrationId) {
@@ -85,7 +85,7 @@ public class WaitlistManager {
         }
     }
 
-    /
+    /**
      * Cancels a student's registration. If a confirmed seat opens up, promotes the first
      * student in the FIFO waitlist and returns their promoted Registration (or null if none).
      */
@@ -112,6 +112,7 @@ public class WaitlistManager {
             }
         }
 
+        // Check waitlist queue next
         Iterator<Registration> waitlistIt = waitlistQueue.iterator();
         while (waitlistIt.hasNext()) {
             Registration reg = waitlistIt.next();
@@ -133,7 +134,9 @@ public class WaitlistManager {
         return Collections.unmodifiableList(new ArrayList<>(waitlistQueue));
     }
 
-
+    /**
+     * Prints the current confirmed roster and FIFO waitlist for this event.
+     */
     public void printRoster() {
         System.out.printf("%n=== Roster for %s (%s) ===%n", event.getTitle(), event.getEventId());
         System.out.printf("Confirmed (%d/%d):%n", getConfirmedCount(), event.getCapacity());

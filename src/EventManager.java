@@ -3,7 +3,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/
+/**
  * Manages campus events, organizer permissions, searching, and registration routing.
  */
 public class EventManager {
@@ -17,15 +17,15 @@ public class EventManager {
         this.registrationCounter = 1;
     }
 
-    /
+    /**
      * Creates and stores a new event if the user has organizer permissions.
      */
     public Event createEvent(User user, String eventId, String title, String description,
                              String dateTime, String location, int capacity) {
-        if (user == null  !user.canManageEvents()  !(user instanceof Organizer)) {
+        if (user == null || !user.canManageEvents() || !(user instanceof Organizer)) {
             throw new SecurityException("Access denied: only organizers can create events.");
         }
-        if (eventId == null  eventId.isBlank()) {
+        if (eventId == null || eventId.isBlank()) {
             throw new IllegalArgumentException("Event ID cannot be empty.");
         }
         String cleanId = eventId.trim();
@@ -43,7 +43,7 @@ public class EventManager {
      * Cancels an existing event if the user has organizer permissions.
      */
     public void cancelEvent(User user, String eventId) {
-        if (user == null  !user.canManageEvents()) {
+        if (user == null || !user.canManageEvents()) {
             throw new SecurityException("Access denied: only organizers can cancel events.");
         }
         Event event = events.get(eventId);
@@ -70,13 +70,13 @@ public class EventManager {
      */
     public List<Event> searchEvents(String keyword) {
         List<Event> matches = new ArrayList<>();
-        if (keyword == null  keyword.isBlank()) {
+        if (keyword == null || keyword.isBlank()) {
             return matches;
         }
         String lower = keyword.trim().toLowerCase();
         for (Event event : events.values()) {
             if (event.getTitle().toLowerCase().contains(lower)
-                     event.getDescription().toLowerCase().contains(lower)
+                    || event.getDescription().toLowerCase().contains(lower)
                     || event.getLocation().toLowerCase().contains(lower)) {
                 matches.add(event);
             }
@@ -84,7 +84,7 @@ public class EventManager {
         return matches;
     }
 
-    /
+    /**
      * Registers a student for the given event (confirmed or waitlisted automatically).
      */
     public Registration registerStudent(String eventId, Student student) {
@@ -98,7 +98,7 @@ public class EventManager {
         return registration;
     }
 
-    /
+    /**
      * Cancels a student's registration and returns any waitlisted registration that was promoted.
      */
     public Registration cancelStudentRegistration(String eventId, String studentId) {
@@ -107,8 +107,9 @@ public class EventManager {
             throw new IllegalArgumentException("Event not found: " + eventId);
         }
         return manager.cancelRegistration(studentId);
-    } 
-/**
+    }
+
+    /**
      * Prints all campus events with live seat and waitlist counts.
      */
     public void printAllEvents() {
