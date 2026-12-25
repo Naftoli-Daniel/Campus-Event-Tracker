@@ -74,7 +74,6 @@ public class StorageManager {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
             writer.write("eventId,title,description,dateTime,location,capacity,orgId,orgName,orgEmail,orgClub,category,cancelled");
             writer.newLine();
-
             for (Event event : manager.getAllEvents()) {
                 writer.write(event.toCsvRow());
                 writer.newLine();
@@ -87,7 +86,6 @@ public class StorageManager {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
             writer.write("studentId,fullName,email,department");
             writer.newLine();
-
             for (Student s : students) {
                 writer.write(clean(s.getUserId()) + ","
                         + clean(s.getFullName()) + ","
@@ -109,14 +107,12 @@ public class StorageManager {
                 if (wm == null) {
                     continue;
                 }
-
                 // Write confirmed students first, then waitlisted students in FIFO order
                 for (Registration reg : wm.getConfirmedRegistrations()) {
                     writer.write(clean(event.getEventId()) + ","
                             + clean(reg.getStudent().getUserId()) + ",CONFIRMED");
                     writer.newLine();
                 }
-
                 for (Registration reg : wm.getWaitlistedRegistrations()) {
                     writer.write(clean(event.getEventId()) + ","
                             + clean(reg.getStudent().getUserId()) + ",WAITLISTED");
@@ -138,19 +134,16 @@ public class StorageManager {
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            reader.readLine();
+            reader.readLine(); // skip header
             String line;
-
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
-
                 String[] parts = line.split(",", -1);
                 if (parts.length < 4) {
                     continue;
                 }
-
                 String id = parts[0].trim();
                 if (!existingIds.contains(id.toLowerCase())) {
                     students.add(new Student(id, parts[1].trim(), parts[2].trim(), parts[3].trim()));
@@ -165,14 +158,12 @@ public class StorageManager {
         File file = new File(dataDir, "events.csv");
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            reader.readLine();
+            reader.readLine(); // skip header
             String line;
-
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
-
                 String[] parts = line.split(",", -1);
                 if (parts.length < 12) {
                     continue;
@@ -200,20 +191,14 @@ public class StorageManager {
                 }
 
                 boolean cancelled = Boolean.parseBoolean(parts[11].trim());
-
                 if (manager.getEventById(eventId) == null) {
-                    manager.createEvent(
-                            organizer, eventId, title, description,
-                            dateTime, location, capacity, category
-                    );
+                    manager.createEvent(organizer, eventId, title, description, dateTime, location, capacity, category);
                 }
-
                 if (cancelled) {
                     cancelledIds.add(eventId);
                 }
             }
         }
-
         return cancelledIds;
     }
 
@@ -229,19 +214,16 @@ public class StorageManager {
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            reader.readLine();
+            reader.readLine(); // skip header
             String line;
-
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
-
                 String[] parts = line.split(",", -1);
                 if (parts.length < 2) {
                     continue;
                 }
-
                 String eventId = parts[0].trim();
                 String studentId = parts[1].trim().toLowerCase();
                 Student student = studentMap.get(studentId);

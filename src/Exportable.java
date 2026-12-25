@@ -1,6 +1,9 @@
+/**
+ * Interface for objects that can be saved to CSV files or printed in reports.
+ */
 public interface Exportable {
 
-    /
+    /**
      * Formats this object as a single CSV line.
      *
      * @return comma-separated values

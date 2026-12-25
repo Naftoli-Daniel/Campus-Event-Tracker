@@ -2,7 +2,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
-/
+/**
  * Helper class for checking user input before creating events or accounts.
  */
 public class InputValidator {
@@ -10,7 +10,7 @@ public class InputValidator {
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    /
+    /**
      * Checks that a text field is not null or blank.
      *
      * @param value     text entered by the user
@@ -18,7 +18,7 @@ public class InputValidator {
      * @throws EventException if the text is empty
      */
     public static void validateNotEmpty(String value, String fieldName) throws EventException {
-        if (value == null  value.trim().isEmpty()) {
+        if (value == null || value.trim().isEmpty()) {
             throw new EventException(fieldName + " cannot be empty.");
         }
     }
@@ -35,7 +35,7 @@ public class InputValidator {
         int atPos = cleaned.indexOf('@');
         int dotPos = cleaned.lastIndexOf('.');
 
-        if (atPos <= 0  dotPos <= atPos + 1  dotPos == cleaned.length() - 1  cleaned.contains(" ")) {
+        if (atPos <= 0 || dotPos <= atPos + 1 || dotPos == cleaned.length() - 1 || cleaned.contains(" ")) {
             throw new EventException("Invalid email address: " + email);
         }
     }

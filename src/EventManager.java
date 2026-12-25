@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Manages campus events, organizer permissions, searching, and registration routing.
+ * Manages campus events, organizer permissions, searching, filtering, and registrations.
  */
 public class EventManager {
     private final Map<String, Event> events;
@@ -17,11 +17,13 @@ public class EventManager {
         this.registrationCounter = 1;
     }
 
-    /**
-     * Creates and stores a new event if the user has organizer permissions.
-     */
     public Event createEvent(User user, String eventId, String title, String description,
                              String dateTime, String location, int capacity) {
+        return createEvent(user, eventId, title, description, dateTime, location, capacity, EventCategory.OTHER);
+    }
+
+    public Event createEvent(User user, String eventId, String title, String description,
+                             String dateTime, String location, int capacity, EventCategory category) {
         if (user == null || !user.canManageEvents() || !(user instanceof Organizer)) {
             throw new SecurityException("Access denied: only organizers can create events.");
         }
@@ -33,15 +35,29 @@ public class EventManager {
             throw new IllegalArgumentException("An event with ID '" + cleanId + "' already exists.");
         }
 
-        Event event = new Event(cleanId, title, description, dateTime, location, capacity, (Organizer) user);
+        Event event = new Event(cleanId, title, description, dateTime, location, capacity, (Organizer) user, category);
         events.put(cleanId, event);
         waitlistManagers.put(cleanId, new WaitlistManager(event));
         return event;
     }
 
-    /**
-     * Cancels an existing event if the user has organizer permissions.
-     */
+    public void editEvent(User user, String eventId, String newTitle, String newDateTime,
+                          String newLocation, int newCapacity, EventCategory newCategory) {
+        if (user == null || !user.canManageEvents()) {
+            throw new SecurityException("Access denied: only organizers can edit events.");
+        }
+        Event event = events.get(eventId);
+        WaitlistManager wm = waitlistManagers.get(eventId);
+        if (event == null || wm == null) {
+            throw new IllegalArgumentException("Event not found: " + eventId);
+        }
+        if (newCapacity < wm.getConfirmedCount()) {
+            throw new IllegalArgumentException(
+                    "Capacity cannot be smaller than the " + wm.getConfirmedCount() + " already confirmed students.");
+        }
+        event.updateDetails(newTitle, newDateTime, newLocation, newCapacity, newCategory);
+    }
+
     public void cancelEvent(User user, String eventId) {
         if (user == null || !user.canManageEvents()) {
             throw new SecurityException("Access denied: only organizers can cancel events.");
@@ -65,28 +81,37 @@ public class EventManager {
         return new ArrayList<>(events.values());
     }
 
-    /**
-     * Searches events by keyword across title, description, and location.
-     */
     public List<Event> searchEvents(String keyword) {
         List<Event> matches = new ArrayList<>();
         if (keyword == null || keyword.isBlank()) {
-            return matches;
+            return getAllEvents();
         }
         String lower = keyword.trim().toLowerCase();
         for (Event event : events.values()) {
             if (event.getTitle().toLowerCase().contains(lower)
                     || event.getDescription().toLowerCase().contains(lower)
-                    || event.getLocation().toLowerCase().contains(lower)) {
+                    || event.getLocation().toLowerCase().contains(lower)
+                    || event.getEventId().toLowerCase().contains(lower)
+                    || event.getCategory().getLabel().toLowerCase().contains(lower)) {
                 matches.add(event);
             }
         }
         return matches;
     }
 
-    /**
-     * Registers a student for the given event (confirmed or waitlisted automatically).
-     */
+    public List<Event> filterByCategory(EventCategory category) {
+        if (category == null) {
+            return getAllEvents();
+        }
+        List<Event> matches = new ArrayList<>();
+        for (Event event : events.values()) {
+            if (event.getCategory() == category) {
+                matches.add(event);
+            }
+        }
+        return matches;
+    }
+
     public Registration registerStudent(String eventId, Student student) {
         WaitlistManager manager = waitlistManagers.get(eventId);
         if (manager == null) {
@@ -98,9 +123,6 @@ public class EventManager {
         return registration;
     }
 
-    /**
-     * Cancels a student's registration and returns any waitlisted registration that was promoted.
-     */
     public Registration cancelStudentRegistration(String eventId, String studentId) {
         WaitlistManager manager = waitlistManagers.get(eventId);
         if (manager == null) {
@@ -110,8 +132,39 @@ public class EventManager {
     }
 
     /**
-     * Prints all campus events with live seat and waitlist counts.
+     * Returns all active (confirmed or waitlisted) registrations for a specific student.
      */
+    public List<Registration> getRegistrationsForStudent(String studentId) {
+        List<Registration> results = new ArrayList<>();
+        if (studentId == null || studentId.isBlank()) {
+            return results;
+        }
+        for (WaitlistManager wm : waitlistManagers.values()) {
+            for (Registration reg : wm.getConfirmedRegistrations()) {
+                if (reg.getStudent().getUserId().equalsIgnoreCase(studentId.trim())) {
+                    results.add(reg);
+                }
+            }
+            for (Registration reg : wm.getWaitlistedRegistrations()) {
+                if (reg.getStudent().getUserId().equalsIgnoreCase(studentId.trim())) {
+                    results.add(reg);
+                }
+            }
+        }
+        return results;
+    }
+
+    /**
+     * Suggests the next unused event ID such as EVT-104.
+     */
+    public String generateNextEventId() {
+        int nextNum = 101;
+        while (events.containsKey("EVT-" + nextNum)) {
+            nextNum++;
+        }
+        return "EVT-" + nextNum;
+    }
+
     public void printAllEvents() {
         if (events.isEmpty()) {
             System.out.println("No campus events scheduled yet.");

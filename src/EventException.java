@@ -1,9 +1,9 @@
-/
+/**
  * Custom exception thrown when an event or registration rule is violated.
  */
 public class EventException extends Exception {
 
-    /
+    /**
      * Creates an EventException with a clear error message.
      *
      * @param message explanation of what went wrong

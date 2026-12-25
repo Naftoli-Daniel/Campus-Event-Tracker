@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/
+/**
  * Generates campus event statistics and exports printable attendance sheets to text files.
  */
 public class ReportGenerator {
@@ -25,7 +25,7 @@ public class ReportGenerator {
         this.reportsDir = new File(folderName);
     }
 
-    /
+    /**
      * Calculates overall seat occupancy percentage across all active events.
      */
     public double getOverallFillRate() {
@@ -48,7 +48,7 @@ public class ReportGenerator {
         return (totalConfirmed * 100.0) / totalCapacity;
     }
 
-    /
+    /**
      * Builds a formatted summary of all campus events and attendance statistics.
      */
     public String buildCampusSummary() {
@@ -95,7 +95,7 @@ public class ReportGenerator {
 
         if (mostPopular != null && highestDemand > 0) {
             sb.append("Most Popular Event:    ").append(mostPopular.getTitle())
-              .append(" (").append(highestDemand).append(" total sign-ups)\n");
+                    .append(" (").append(highestDemand).append(" total sign-ups)\n");
         } else {
             sb.append("Most Popular Event:    None yet\n");
         }
@@ -105,19 +105,18 @@ public class ReportGenerator {
             sb.append("No events scheduled.\n");
         } else {
             for (Event event : events) {
-                WaitlistManager wm = manager.getWa
-                  itlistManager(event.getEventId());
+                WaitlistManager wm = manager.getWaitlistManager(event.getEventId());
                 int confirmed = (wm == null) ? 0 : wm.getConfirmedCount();
                 int waitlisted = (wm == null) ? 0 : wm.getWaitlistCount();
                 sb.append(event.toReportLine())
-                  .append(String.format(" | Seats: %d/%d | Waitlist: %d%n",
-                          confirmed, event.getCapacity(), waitlisted));
+                        .append(String.format(" | Seats: %d/%d | Waitlist: %d%n",
+                                confirmed, event.getCapacity(), waitlisted));
             }
         }
         return sb.toString();
     }
 
-    /
+    /**
      * Builds a printable attendance check-in sheet for one specific event.
      */
     public String buildEventAttendanceSheet(String eventId) throws EventException {
@@ -137,10 +136,10 @@ public class ReportGenerator {
         sb.append("Date/Time: ").append(event.getDateTime()).append("\n");
         sb.append("Location:  ").append(event.getLocation()).append("\n");
         sb.append("Host:      ").append(event.getOrganizer().getFullName())
-          .append(" - ").append(event.getOrganizer().getOrganization()).append("\n");
+                .append(" - ").append(event.getOrganizer().getOrganization()).append("\n");
         sb.append("Status:    ").append(event.isCancelled() ? "CANCELLED" : "ACTIVE").append("\n");
         sb.append("Capacity:  ").append(wm.getConfirmedCount()).append("/")
-          .append(event.getCapacity()).append(" confirmed\n\n");
+                .append(event.getCapacity()).append(" confirmed\n\n");
 
         sb.append("--- Confirmed Attendees (Check-In) ---\n");
         List<Registration> confirmed = wm.getConfirmedRegistrations();
@@ -184,7 +183,8 @@ public class ReportGenerator {
         String fileName = "attendance_" + safeId + ".txt";
         return writeReportFile(fileName, content);
     }
-private File writeReportFile(String fileName, String content) throws EventException {
+
+    private File writeReportFile(String fileName, String content) throws EventException {
         if (!reportsDir.exists() && !reportsDir.mkdirs()) {
             throw new EventException("Could not create reports directory.");
         }

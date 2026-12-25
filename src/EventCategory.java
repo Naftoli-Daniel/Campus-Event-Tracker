@@ -1,4 +1,4 @@
-/
+/**
  * Categories used to organize campus events at SIT.
  */
 public enum EventCategory {
@@ -15,7 +15,7 @@ public enum EventCategory {
         this.label = label;
     }
 
-    /
+    /**
      * Gets the readable name of the category.
      *
      * @return category label
