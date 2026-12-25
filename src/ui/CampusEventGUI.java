@@ -1,3 +1,11 @@
+package ui;
+import model.*;
+import model.Event;
+import service.*;
+import storage.*;
+import util.*;
+import service.WaitlistManager;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;

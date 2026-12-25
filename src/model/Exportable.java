@@ -1,3 +1,5 @@
+package model;
+
 /**
  * Interface for objects that can be saved to CSV files or printed in reports.
  */

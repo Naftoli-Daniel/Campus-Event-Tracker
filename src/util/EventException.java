@@ -1,3 +1,5 @@
+package util;
+
 /**
  * Custom exception thrown when an event or registration rule is violated.
  */

@@ -1,3 +1,5 @@
+package model;
+
 /**
  * Categories used to organize campus events at SIT.
  */

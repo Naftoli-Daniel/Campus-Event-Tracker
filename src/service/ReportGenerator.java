@@ -1,3 +1,10 @@
+package service;
+
+import model.Event;
+import util.EventException;
+import model.Registration;
+import model.Student;
+
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;

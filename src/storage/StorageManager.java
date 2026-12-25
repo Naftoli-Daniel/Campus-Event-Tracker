@@ -1,3 +1,10 @@
+package storage;
+
+import model.*;
+import service.EventManager;
+import service.WaitlistManager;
+import util.EventException;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;

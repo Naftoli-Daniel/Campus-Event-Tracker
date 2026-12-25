@@ -1,3 +1,13 @@
+package app;
+
+import model.*;
+import service.EventManager;
+import service.ReportGenerator;
+import service.WaitlistManager;
+import storage.StorageManager;
+import ui.CampusEventGUI;
+import util.EventException;
+
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import java.util.ArrayList;

@@ -1,3 +1,5 @@
+package model;
+
 /**
  * Represents an event organizer who can create, update, and cancel campus events.
  */

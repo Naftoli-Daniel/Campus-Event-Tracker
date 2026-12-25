@@ -1,3 +1,10 @@
+package app;
+import model.*;
+import service.*;
+import storage.*;
+import util.*;
+import service.WaitlistManager;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,3 +1,5 @@
+package model;
+
 /**
  * Represents a student who can browse events and register using their SIT student ID.
  */
