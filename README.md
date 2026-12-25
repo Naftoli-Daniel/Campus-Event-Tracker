@@ -37,11 +37,7 @@ src/
     └── InputValidator.java    # Validation for emails, capacities, and future dates
 ```
 
-## How to Run
-1. Open the project in IntelliJ IDEA (JDK 17+).
-2. **Launch the Desktop App:** Run `src/app/Main.java`.
-   *(Pass `--console` as a program argument to run the terminal menu instead.)*
-3. **Run Automated Tests:** Run `src/app/EventSystemTest.java` to verify all 10 checks pass.
+
 
 ## Team Members & Contributions
 - **Naftoli Daniel Tesfaye** — Core architecture, `EventManager` integration, `CampusEventGUI`, `EventSystemTest`, package refactoring
